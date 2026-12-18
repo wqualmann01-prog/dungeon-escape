@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dungeon Escape</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">A PIXEL-ART ROGUELITE</p>
+        <h1>DUNGEON <span>ESCAPE</span></h1>
+      </div>
+      <div class="top-actions">
+        <button id="soundBtn" class="small-btn" aria-pressed="true">Sound: On</button>
+        <button id="restartBtn" class="small-btn">Restart</button>
+      </div>
+    </header>
+
+    <section class="game-layout">
+      <div class="game-frame">
+        <canvas id="game" width="960" height="640" aria-label="Dungeon Escape game area"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="panel">
+            <p class="eyebrow">YOUR QUEST BEGINS</p>
+            <h2>Find the exit.<br><span>Survive the dungeon.</span></h2>
+            <p>Explore shifting rooms, defeat skeletons, collect treasure, and choose upgrades between floors.</p>
+            <button id="startBtn" class="primary-btn">ENTER THE DUNGEON</button>
+            <p class="hint">WASD / Arrows to move · Space to swing · E to interact</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <section class="stat-card">
+          <div class="stat-heading"><span>HERO</span><span id="floorLabel">FLOOR 1</span></div>
+          <div class="health-line"><span>HP</span><div class="health-track"><div id="healthFill"></div></div><b id="healthText">100 / 100</b></div>
+          <div class="stats-grid">
+            <div><small>ATTACK</small><strong id="attackStat">20</strong></div>
+            <div><small>ARMOR</small><strong id="armorStat">0</strong></div>
+            <div><small>GOLD</small><strong id="goldStat">0</strong></div>
+            <div><small>ROOMS</small><strong id="roomStat">0</strong></div>
+          </div>
+        </section>
+        <section class="stat-card">
+          <div class="stat-heading"><span>OBJECTIVE</span></div>
+          <p id="objective">Explore the rooms and find the stairs.</p>
+          <div class="legend"><span class="swatch hero"></span> You <span class="swatch skeleton"></span> Skeleton <span class="swatch chest"></span> Chest</div>
+        </section>
+        <section class="stat-card controls-card">
+          <div class="stat-heading"><span>CONTROLS</span></div>
+          <p><kbd>WASD</kbd> / <kbd>↑↓←→</kbd> Move</p>
+          <p><kbd>SPACE</kbd> Attack nearby enemies</p>
+          <p><kbd>E</kbd> Open chest / use stairs</p>
+          <p><kbd>ESC</kbd> Pause</p>
+        </section>
+        <section class="log-card">
+          <div class="stat-heading"><span>ADVENTURE LOG</span></div>
+          <div id="log" aria-live="polite"><p>The dungeon is waiting...</p></div>
+        </section>
+      </aside>
+    </section>
+    <footer>Every descent is different. Rooms are generated as you explore.</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
